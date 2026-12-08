@@ -1,0 +1,872 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management Dashboard | Zimbeva Auto Parts</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b0b0b;
+            color: #fff;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 250px;
+            height: 100vh;
+            background: #151515;
+            border-right: 1px solid #292929;
+            padding: 25px 18px;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        .brand {
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 45px;
+        }
+
+        .brand span {
+            color: #e63946;
+        }
+
+        .menu-label {
+            color: #777;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin: 25px 10px 12px;
+            letter-spacing: 1px;
+        }
+
+        .menu a {
+            display: block;
+            padding: 13px;
+            color: #aaa;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .menu a.active,
+        .menu a:hover {
+            background: #292020;
+            color: #fff;
+        }
+
+        .menu a.active {
+            border-left: 3px solid #e63946;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+        }
+
+        .topbar p {
+            color: #888;
+            margin-top: 7px;
+            font-size: 13px;
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-email {
+            color: #aaa;
+            font-size: 12px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .logout,
+        .primary-btn {
+            background: #e63946;
+            border: none;
+            padding: 11px 17px;
+            color: white;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .logout:hover,
+        .primary-btn:hover {
+            background: #c92d39;
+        }
+
+        .secondary-btn {
+            background: #292929;
+            border: 1px solid #444;
+            padding: 10px 15px;
+            color: #fff;
+            border-radius: 6px;
+        }
+
+        .secondary-btn:hover {
+            background: #383838;
+        }
+
+        .welcome {
+            background: linear-gradient(110deg, #241313, #171717);
+            border: 1px solid #392020;
+            border-radius: 12px;
+            padding: 27px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .status {
+            display: inline-block;
+            color: #4ade80;
+            background: #12301e;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-top: 15px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card,
+        .section {
+            background: #151515;
+            border: 1px solid #292929;
+            border-radius: 10px;
+        }
+
+        .stat-card {
+            padding: 23px;
+        }
+
+        .stat-card p {
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h2 {
+            font-size: 29px;
+        }
+
+        .stat-card small {
+            color: #888;
+            font-size: 11px;
+        }
+
+        .section {
+            padding: 24px;
+            margin-bottom: 22px;
+            scroll-margin-top: 20px;
+        }
+
+        .section h3 {
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .module {
+            background: #1c1c1c;
+            border: 1px solid #303030;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .module h4 {
+            margin-bottom: 9px;
+        }
+
+        .module p {
+            color: #999;
+            font-size: 12px;
+        }
+
+        .module a {
+            display: inline-block;
+            margin-top: 13px;
+            color: #e6a1a5;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        /* PRODUCT MANAGEMENT */
+
+        .product-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .product-toolbar h3 {
+            margin: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #ccc;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea,
+        .search-input {
+            width: 100%;
+            background: #0d0d0d;
+            color: #fff;
+            border: 1px solid #383838;
+            border-radius: 6px;
+            padding: 12px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus,
+        .search-input:focus {
+            border-color: #e63946;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-group select option {
+            background: #151515;
+        }
+
+        .form-hint {
+            color: #777;
+            font-size: 11px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-row label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ccc;
+            font-size: 13px;
+        }
+
+        .checkbox-row input {
+            accent-color: #e63946;
+        }
+
+        .image-upload-area {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .image-preview {
+            width: 125px;
+            height: 110px;
+            background: #0d0d0d;
+            border: 1px dashed #555;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #777;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+
+        .form-message {
+            display: none;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .form-message.success {
+            display: block;
+            background: #12301e;
+            color: #4ade80;
+        }
+
+        .form-message.error {
+            display: block;
+            background: #351719;
+            color: #ff858c;
+        }
+
+        .search-area {
+            display: grid;
+            grid-template-columns: 1fr 220px auto;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th,
+        td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #292929;
+            text-align: left;
+            font-size: 12px;
+        }
+
+        th {
+            color: #aaa;
+            background: #1c1c1c;
+            font-weight: bold;
+        }
+
+        td {
+            color: #ddd;
+        }
+
+        .product-thumb {
+            width: 48px;
+            height: 42px;
+            object-fit: contain;
+            background: #222;
+            border-radius: 5px;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        .edit-btn,
+        .deactivate-btn,
+        .activate-btn {
+            border: none;
+            padding: 7px 10px;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 11px;
+        }
+
+        .edit-btn {
+            background: #24558a;
+        }
+
+        .deactivate-btn {
+            background: #9b2933;
+        }
+
+        .activate-btn {
+            background: #176b3b;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 8px;
+            border-radius: 15px;
+            font-size: 10px;
+        }
+
+        .badge.active {
+            color: #4ade80;
+            background: #12301e;
+        }
+
+        .badge.inactive {
+            color: #ff9999;
+            background: #351719;
+        }
+
+        .empty-state {
+            padding: 30px;
+            color: #888;
+            text-align: center;
+        }
+
+        .system-info {
+            color: #999;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .loading {
+            color: #aaa;
+            font-size: 13px;
+            padding: 15px 0;
+        }
+
+        @media (max-width: 1000px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .module-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 750px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+            }
+
+            .brand {
+                margin-bottom: 20px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .search-area {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .stats,
+            .module-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">
+        ZIMBEVA <span>AUTO PARTS</span>
+    </div>
+
+    <nav class="menu">
+        <p class="menu-label">Main Menu</p>
+        <a href="#dashboard" class="active">Dashboard</a>
+
+        <p class="menu-label">Store Management</p>
+        <a href="#products">Products</a>
+        <a href="#categories">Categories</a>
+        <a href="#inventory">Inventory</a>
+        <a href="#orders">Orders</a>
+        <a href="#customers">Customers</a>
+
+        <p class="menu-label">System</p>
+        <a href="#settings">Store Settings</a>
+    </nav>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <h1>Management Dashboard</h1>
+            <p>Monitor and manage your Zimbeva Auto Parts store.</p>
+        </div>
+
+        <div class="admin-info">
+            <span class="admin-email" id="adminEmail">
+                Verifying administrator...
+            </span>
+            <button class="logout" id="logoutButton">Sign Out</button>
+        </div>
+    </header>
+
+    <section id="dashboard">
+        <div class="welcome">
+            <h2>Welcome to Zimbeva Management Portal</h2>
+            <p>
+                Manage products, categories, stock levels, orders
+                and customers from one central management system.
+            </p>
+            <span class="status">Administrator Access Verified</span>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <p>Total Products</p>
+                <h2 id="totalProducts">--</h2>
+                <small>Products in the store</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Categories</p>
+                <h2 id="totalCategories">--</h2>
+                <small>Active product categories</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending Orders</p>
+                <h2 id="pendingOrders">--</h2>
+                <small>Orders awaiting processing</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Store Currency</p>
+                <h2>USD</h2>
+                <small>Default store currency</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h3>Management Modules</h3>
+        <p class="section-description">
+            Access the main functions of your online auto parts store.
+        </p>
+
+        <div class="module-grid">
+            <div class="module">
+                <h4>Product Management</h4>
+                <p>Add, edit, deactivate and manage auto parts.</p>
+                <a href="#products">Open Product Management →</a>
+            </div>
+
+            <div class="module" id="categories">
+                <h4>Category Management</h4>
+                <p>Organise products into different categories.</p>
+                <a href="#products">Manage product categories →</a>
+            </div>
+
+            <div class="module" id="inventory">
+                <h4>Inventory Management</h4>
+                <p>Monitor stock quantities and availability.</p>
+                <a href="#products">View products and stock →</a>
+            </div>
+
+            <div class="module" id="orders">
+                <h4>Order Management</h4>
+                <p>View and process customer orders.</p>
+                <span>Module to be developed</span>
+            </div>
+
+            <div class="module" id="customers">
+                <h4>Customer Management</h4>
+                <p>View and manage registered customers.</p>
+                <span>Module to be developed</span>
+            </div>
+
+            <div class="module" id="settings">
+                <h4>Store Settings</h4>
+                <p>Configure your online store.</p>
+                <span>Module to be developed</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT MANAGEMENT -->
+    <section class="section" id="products">
+
+        <div class="product-toolbar">
+            <div>
+                <h3>Product Management</h3>
+                <p class="section-description">
+                    Add products, manage product information, upload images
+                    and control stock availability.
+                </p>
+            </div>
+
+            <button class="primary-btn" id="addNewProductButton">
+                + Add New Product
+            </button>
+        </div>
+
+        <!-- PRODUCT FORM -->
+        <div id="productFormSection" class="section" style="display:none; background:#101010;">
+
+            <h3 id="productFormTitle">Add New Product</h3>
+            <p class="section-description">
+                Complete the product details below. Fields marked with *
+                are required.
+            </p>
+
+            <form id="productForm">
+
+                <input type="hidden" id="productId">
+                <input type="hidden" id="imageUrl">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="productName">Product Name *</label>
+                        <input type="text" id="productName" required
+                               minlength="2" maxlength="200"
+                               placeholder="e.g. Toyota Hilux Brake Pads">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productSku">SKU *</label>
+                        <input type="text" id="productSku" required
+                               minlength="2" maxlength="80"
+                               placeholder="e.g. ZAP-BRK-001">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productCategory">Category</label>
+                        <select id="productCategory">
+                            <option value="">Loading categories...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productBrand">Brand</label>
+                        <input type="text" id="productBrand"
+                               placeholder="e.g. Toyota, Bosch, Nissan">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productPrice">Selling Price (USD) *</label>
+                        <input type="number" id="productPrice"
+                               min="0" step="0.01" required
+                               placeholder="0.00">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productCostPrice">Cost Price (USD)</label>
+                        <input type="number" id="productCostPrice"
+                               min="0" step="0.01"
+                               placeholder="0.00">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productStock">Stock Quantity *</label>
+                        <input type="number" id="productStock"
+                               min="0" step="1" value="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productReorderLevel">Reorder Level *</label>
+                        <input type="number" id="productReorderLevel"
+                               min="0" step="1" value="5" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="productDescription">Product Description</label>
+                        <textarea id="productDescription"
+                                  placeholder="Enter product specifications, compatibility and other details..."></textarea>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Product Image</label>
+
+                        <div class="image-upload-area">
+                            <div class="image-preview" id="productImagePreview">
+                                No image selected
+                            </div>
+
+                            <div class="form-group">
+                                <input type="file" id="productImage"
+                                       accept="image/jpeg,image/png,image/webp">
+                                <span class="form-hint">
+                                    JPG, PNG or WEBP. Maximum file size: 5 MB.
+                                </span>
+                                <span class="form-hint" id="imageUploadStatus"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Product Settings</label>
+
+                        <div class="checkbox-row">
+                            <label>
+                                <input type="checkbox" id="productFeatured">
+                                Featured Product
+                            </label>
+
+                            <label>
+                                <input type="checkbox" id="productActive" checked>
+                                Active Product
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="productFormMessage" class="form-message"></div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn" id="saveProductButton">
+                        Save Product
+                    </button>
+
+                    <button type="button" class="secondary-btn" id="cancelProductButton">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- PRODUCT SEARCH AND FILTER -->
+        <div class="search-area">
+            <input type="search" id="productSearch"
+                   class="search-input"
+                   placeholder="Search by product name, SKU or brand...">
+
+            <select id="categoryFilter" class="search-input">
+                <option value="">All Categories</option>
+            </select>
+
+            <button class="secondary-btn" id="refreshProductsButton">
+                Refresh
+            </button>
+        </div>
+
+        <div id="productTableMessage" class="loading">
+            Loading products...
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Product</th>
+                        <th>SKU</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="productsTableBody">
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="section">
+        <h3>System Information</h3>
+        <p class="system-info">
+            Application: Zimbeva Auto Parts<br>
+            Backend: FastAPI<br>
+            Database: Supabase PostgreSQL<br>
+            Authentication: Supabase Auth<br>
+            Currency: USD
+        </p>
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/admin-dashboard.js"></script>
+
+</body>
+</html>

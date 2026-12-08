@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop quality automotive spare parts at Zimbeva Auto Parts. Find reliable parts for your vehicle.">
+    <title>Zimbeva Auto Parts | Quality Parts. Reliable Performance.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="announcement-bar">
+        <p>Quality automotive parts. Reliable service. <span>Shop with confidence.</span></p>
+    </div>
+
+    <header class="site-header">
+        <div class="container nav-container">
+
+            <a href="index.html" class="brand">
+                <span class="brand-icon">Z</span>
+                <span class="brand-name">
+                    ZIMBEVA
+                    <small>AUTO PARTS</small>
+                </span>
+            </a>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html" class="active">Home</a>
+                <a href="#categories">Categories</a>
+                <a href="#featured">Shop Parts</a>
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact</a>
+
+                <!-- ADMIN LOGIN -->
+                <a href="admin-login.html" class="admin-login-link">
+                    <span>⚙</span> Admin Login
+                </a>
+            </nav>
+
+            <div class="nav-actions">
+                <span class="currency-label">USD ($)</span>
+
+                <a href="cart.html" class="cart-link">
+                    <span class="cart-symbol">🛒</span>
+                    <span>Cart</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <span class="eyebrow"><span class="eyebrow-line"></span> YOUR TRUSTED AUTO PARTS STORE</span>
+
+                    <h1>THE RIGHT PART.<br>THE <span>RIGHT PERFORMANCE.</span></h1>
+
+                    <p>
+                        Discover quality automotive spare parts designed to keep
+                        your vehicle performing at its best.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#featured" class="btn btn-primary">Explore Products <span>→</span></a>
+                        <a href="#categories" class="btn btn-outline">Browse Categories</a>
+                    </div>
+
+                    <div class="hero-trust">
+                        <div>
+                            <strong>Quality</strong>
+                            <small>Products</small>
+                        </div>
+                        <div>
+                            <strong>Reliable</strong>
+                            <small>Service</small>
+                        </div>
+                        <div>
+                            <strong>Customer</strong>
+                            <small>Focused</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-visual-card">
+                        <span class="visual-label">ZIMBEVA AUTO PARTS</span>
+                        <div class="visual-circle">
+                            <div class="visual-inner">Z</div>
+                        </div>
+                        <span class="visual-caption">BUILT FOR THE ROAD AHEAD</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-bottom-line"></div>
+        </section>
+
+        <!-- SEARCH SECTION -->
+        <section class="search-section">
+            <div class="container">
+                <div class="search-panel">
+                    <div class="search-heading">
+                        <span class="search-icon">⌕</span>
+                        <div>
+                            <h2>Find the parts you need</h2>
+                            <p>Search by product name, brand or SKU.</p>
+                        </div>
+                    </div>
+
+                    <form id="searchForm" class="search-form">
+                        <input
+                            type="search"
+                            id="productSearch"
+                            placeholder="e.g. Toyota oil filter, brake pads..."
+                            aria-label="Search products"
+                        >
+                        <button type="submit" class="btn btn-primary">Search Parts <span>→</span></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="section categories-section" id="categories">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">SHOP BY CATEGORY</span>
+                        <h2>Explore Our <span>Categories</span></h2>
+                        <p>Find the components your vehicle needs.</p>
+                    </div>
+                    <a href="#featured" class="text-link">Explore products →</a>
+                </div>
+
+                <div class="category-grid">
+                    <a href="#featured" class="category-card" data-category="Engine Parts">
+                        <div class="category-icon">⚙</div>
+                        <h3>Engine Parts</h3>
+                        <p>Essential engine components</p>
+                        <span class="category-arrow">↗</span>
+                    </a>
+
+                    <a href="#featured" class="category-card" data-category="Brake Parts">
+                        <div class="category-icon">◉</div>
+                        <h3>Brake Parts</h3>
+                        <p>Reliable braking components</p>
+                        <span class="category-arrow">↗</span>
+                    </a>
+
+                    <a href="#featured" class="category-card" data-category="Filters">
+                        <div class="category-icon">▤</div>
+                        <h3>Filters</h3>
+                        <p>Oil, air and fuel filters</p>
+                        <span class="category-arrow">↗</span>
+                    </a>
+
+                    <a href="#featured" class="category-card" data-category="Suspension">
+                        <div class="category-icon">⛭</div>
+                        <h3>Suspension</h3>
+                        <p>Comfort and road control</p>
+                        <span class="category-arrow">↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED PRODUCTS -->
+        <section class="section products-section" id="featured">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">OUR INVENTORY</span>
+                        <h2>Featured <span>Products</span></h2>
+                        <p>Explore products currently available in our catalogue.</p>
+                    </div>
+                    <a href="products.html" class="text-link">View all products →</a>
+                </div>
+
+                <div class="product-toolbar">
+                    <p id="productStatus">Loading products from our store...</p>
+                    <span class="stock-indicator"><span></span> Live catalogue</span>
+                </div>
+
+                <div class="product-grid" id="productGrid">
+                    <div class="loading-card">Loading products...</div>
+                    <div class="loading-card">Loading products...</div>
+                    <div class="loading-card">Loading products...</div>
+                    <div class="loading-card">Loading products...</div>
+                </div>
+
+                <div class="empty-state" id="emptyState" hidden>
+                    <div class="empty-icon">⌕</div>
+                    <h3>No products found</h3>
+                    <p>Try another product name or search term.</p>
+                </div>
+
+                <div class="products-bottom">
+                    <a href="products.html" class="btn btn-outline">Browse All Products →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY CHOOSE US -->
+        <section class="benefits-section" id="about">
+            <div class="container">
+                <div class="section-heading centered">
+                    <div>
+                        <span class="eyebrow">THE ZIMBEVA DIFFERENCE</span>
+                        <h2>Parts You Can <span>Count On</span></h2>
+                        <p>We make finding the right automotive parts easier.</p>
+                    </div>
+                </div>
+
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">✓</div>
+                        <h3>Quality Products</h3>
+                        <p>Carefully selected automotive parts for dependable performance.</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">◆</div>
+                        <h3>Easy Shopping</h3>
+                        <p>Browse our catalogue and find the parts you need with ease.</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">↗</div>
+                        <h3>Customer Support</h3>
+                        <p>Get assistance when choosing the right part for your vehicle.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT BANNER -->
+        <section class="contact-section" id="contact">
+            <div class="container contact-panel">
+                <div>
+                    <span class="eyebrow">NEED HELP FINDING A PART?</span>
+                    <h2>Let's get your vehicle<br><span>back on the road.</span></h2>
+                    <p>Contact our team for assistance with your automotive parts requirements.</p>
+                </div>
+                <a href="mailto:info@zimbeva.co.zw" class="btn btn-primary">Contact Our Team →</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="brand">
+                    <span class="brand-icon">Z</span>
+                    <span class="brand-name">ZIMBEVA<small>AUTO PARTS</small></span>
+                </a>
+                <p>Quality automotive parts. Reliable performance.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="#categories">Categories</a>
+                <a href="#featured">Products</a>
+                <a href="#about">About Us</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Customer Support</h4>
+                <a href="#contact">Contact Us</a>
+                <a href="mailto:info@zimbeva.co.zw">Email Support</a>
+                <a href="admin-login.html">Admin Management</a>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>© <span id="currentYear"></span> Zimbeva Auto Parts. All rights reserved.</p>
+            <p>Prices displayed in USD ($).</p>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

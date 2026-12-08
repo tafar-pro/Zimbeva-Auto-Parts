@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | Zimbeva Auto Parts</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #090909;
+            color: white;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+            background: #151515;
+            border: 1px solid #292929;
+            border-radius: 14px;
+            padding: 38px;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .brand h1 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .brand span {
+            color: #e63946;
+        }
+
+        .brand p {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .login-container h2 {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: #0d0d0d;
+            border: 1px solid #333;
+            border-radius: 7px;
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #e63946;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 75px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: #e63946;
+            cursor: pointer;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            background: #e63946;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .login-button:hover {
+            background: #c92f3b;
+        }
+
+        .login-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .error-message {
+            display: none;
+            color: #ff7777;
+            background: #351616;
+            border: 1px solid #702626;
+            padding: 11px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 17px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        .security-note {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 11px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="brand">
+            <h1>ZIMBEVA <span>AUTO PARTS</span></h1>
+            <p>Enterprise Auto Parts Management</p>
+        </div>
+
+        <h2>Management Portal</h2>
+
+        <p class="subtitle">
+            Sign in to access the administration system.
+        </p>
+
+        <div id="errorMessage" class="error-message"></div>
+
+        <form id="adminLoginForm">
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email address"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        id="togglePassword"
+                    >
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <button
+                type="submit"
+                id="loginButton"
+                class="login-button"
+            >
+                Sign In
+            </button>
+
+        </form>
+
+        <a href="index.html" class="back-link">
+            ← Return to Store
+        </a>
+
+        <p class="security-note">
+            Secure administrator access powered by Supabase.
+        </p>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/admin-auth.js"></script>
+
+    <script>
+        document.getElementById("togglePassword").addEventListener(
+            "click",
+            function () {
+                const password = document.getElementById("password");
+
+                if (password.type === "password") {
+                    password.type = "text";
+                    this.textContent = "Hide";
+                } else {
+                    password.type = "password";
+                    this.textContent = "Show";
+                }
+            }
+        );
+    </script>
+
+</body>
+</html>
