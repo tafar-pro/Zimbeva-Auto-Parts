@@ -139,12 +139,12 @@ function createProductCard(product) {
         <article class="product-card">
             <div class="product-image">
                 ${badge}
-                ${imageContent}
+                <a href="product.html?id=${encodeURIComponent(product.id)}" aria-label="View ${name}">${imageContent}</a>
             </div>
 
             <div class="product-info">
                 <span class="product-brand">${brand}</span>
-                <h3 class="product-name">${name}</h3>
+                <h3 class="product-name"><a href="product.html?id=${encodeURIComponent(product.id)}">${name}</a></h3>
                 <p class="product-description">${description}</p>
 
                 <div class="product-meta">
@@ -188,7 +188,7 @@ async function loadProducts() {
     productStatus.textContent = "Connecting to the Zimbeva catalogue...";
 
     try {
-        allProducts = await API.getProducts();
+        allProducts = await API.getAllProducts();
 
         // Keep active products only in case the API returns inactive records.
         allProducts = allProducts.filter(product => product.is_active !== false);
@@ -225,6 +225,38 @@ async function loadProducts() {
     }
 }
 
+async function loadCategories() {
+    const grid = document.getElementById("categoryGrid");
+    try {
+        const categories = await API.getCategories();
+        if (!categories.length) {
+            grid.innerHTML = '<p class="product-description">No active categories are available.</p>';
+            return;
+        }
+        grid.innerHTML = categories.map(category => `
+            <a href="#featured" class="category-card" data-category-id="${escapeHTML(category.id)}">
+                <div class="category-icon">⚙</div>
+                <h3>${escapeHTML(category.name)}</h3>
+                <p>${escapeHTML(category.description || "Explore available parts")}</p>
+                <span class="category-arrow">↗</span>
+            </a>`).join("");
+        grid.querySelectorAll(".category-card").forEach(card => card.addEventListener("click", async () => {
+            const categoryId = card.dataset.categoryId;
+            document.getElementById("productSearch").value = "";
+            productStatus.textContent = "Loading this category...";
+            try {
+                const filtered = await API.getAllProducts({ category_id: categoryId });
+                displayProducts(filtered);
+            } catch (error) {
+                productStatus.textContent = "Could not load this category. Please try again.";
+            }
+            document.getElementById("featured").scrollIntoView({ behavior: "smooth" });
+        }));
+    } catch (error) {
+        grid.innerHTML = '<p class="product-description">Categories could not be loaded. Please try again later.</p>';
+    }
+}
+
 // Product search
 document.getElementById("searchForm").addEventListener("submit", event => {
     event.preventDefault();
@@ -248,7 +280,7 @@ document.getElementById("searchForm").addEventListener("submit", event => {
         return searchableText.includes(searchTerm);
     });
 
-    displayProducts(filtered.slice(0, APP_CONFIG.HOMEPAGE_PRODUCT_LIMIT));
+    displayProducts(filtered);
 
     document.getElementById("featured").scrollIntoView({
         behavior: "smooth"
@@ -262,28 +294,6 @@ productGrid.addEventListener("click", event => {
     if (!button) return;
 
     addToCart(button.dataset.productId);
-});
-
-// Category selection
-document.querySelectorAll(".category-card").forEach(category => {
-    category.addEventListener("click", () => {
-        const categoryName = category.dataset.category.toLowerCase();
-
-        const filtered = allProducts.filter(product => {
-            return String(product.category_name || product.category || "")
-                .toLowerCase()
-                .includes(categoryName);
-        });
-
-        document.getElementById("productSearch").value = categoryName;
-
-        displayProducts(filtered.slice(0, APP_CONFIG.HOMEPAGE_PRODUCT_LIMIT));
-
-        if (!filtered.length) {
-            productStatus.textContent =
-                `No products matched "${categoryName}". Category filtering will improve once category data is connected.`;
-        }
-    });
 });
 
 // Mobile navigation
@@ -302,3 +312,4 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
 
 updateCartCounter();
 loadProducts();
+loadCategories();

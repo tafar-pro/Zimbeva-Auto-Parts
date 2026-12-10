@@ -1,91 +1,30 @@
-
 # Zimbeva Auto Parts
 
-A modern auto parts e-commerce platform designed to make it easier for customers to browse and purchase automotive spare parts.
+A modern auto parts e-commerce platform built with HTML, CSS, vanilla JavaScript, Python, FastAPI and Supabase PostgreSQL, Authentication and Storage.
 
-## Technology Stack
+## Running the backend
 
-### Frontend
-- HTML
-- CSS
-- JavaScript
-
-### Backend
-- Python
-- FastAPI
-- REST API
-
-### Database and Services
-- Supabase PostgreSQL
-- Supabase Authentication
-- Supabase Storage
-
-## Main Features
-
-- Product catalogue
-- Product categories
-- Product search and filtering
-- Administrator authentication
-- Product management
-- Product image uploads
-- Inventory and stock management
-- USD currency support
-
-## Project Structure
-
-```text
-zimbeva-auto-parts/
-│
-├── backend/
-│   ├── app/
-│   │   ├── database/
-│   │   ├── dependencies/
-│   │   ├── routers/
-│   │   ├── schemas/
-│   │   └── main.py
-│   └── requirements.txt
-│
-├── frontend/
-│   ├── css/
-│   ├── js/
-│   ├── index.html
-│   ├── admin-login.html
-│   └── admin-dashboard.html
-│
-├── .gitignore
-└── README.md
-```
-
-## Running the Backend
-
-Navigate to the backend directory:
-
-```powershell
-cd backend
-```
-
-Activate the virtual environment:
+From the project root, activate the existing virtual environment and start FastAPI from `backend` so the backend `.env` is loaded:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
-```
-
-Start the FastAPI server:
-
-```powershell
+cd backend
 python -m uvicorn app.main:app --reload
 ```
 
-API documentation:
-
-http://127.0.0.1:8000/docs
+API documentation is available at <http://127.0.0.1:8000/docs>.
 
 ## Frontend
 
-Open the frontend folder in VS Code and launch `index.html` using Live Server.
+Serve the `frontend` directory with VS Code Live Server (typically <http://127.0.0.1:5500>). Set `API_BASE_URL` in `frontend/js/config.js` to the backend URL when deploying.
 
 ## Configuration
 
-Create a `.env` file in the backend directory containing your private Supabase configuration.
+Copy `backend/.env.example` to `backend/.env` and enter the Supabase project URL, publishable key and secret key. Set `FRONTEND_URL` to the exact origin serving the frontend. Never commit actual secret keys, passwords or access tokens.
 
-Never commit secret keys, passwords or access tokens to GitHub.
+## Project structure
+
+```text
+backend/   FastAPI app, routes, schemas and Supabase configuration
+frontend/  HTML pages, CSS and vanilla JavaScript
+```

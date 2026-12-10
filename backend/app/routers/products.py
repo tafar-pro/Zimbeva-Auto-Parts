@@ -90,7 +90,6 @@ def manage_products(
             supabase.table("products")
             .select("*")
         )
-
         if search:
             term = clean_search_term(search)
 
@@ -129,6 +128,15 @@ def manage_products(
             status_code=500,
             detail=f"Could not retrieve products: {str(error)}"
         )
+
+
+@router.get("/manage/count")
+def count_managed_products(admin=Depends(get_current_admin)):
+    try:
+        response = supabase.table("products").select("id", count="exact", head=True).execute()
+        return {"success": True, "total": response.count or 0}
+    except Exception as error:
+        raise HTTPException(status_code=500, detail=f"Could not count products: {str(error)}")
 
 
 # ==================================================
@@ -231,7 +239,7 @@ def get_products(
 
         query = (
             supabase.table("products")
-            .select("*")
+            .select("*", count="exact")
             .eq("is_active", True)
         )
 
@@ -268,6 +276,7 @@ def get_products(
             "success": True,
             "page": page,
             "limit": limit,
+            "total": response.count or 0,
             "products": response.data or []
         }
 

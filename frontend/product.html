@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Product details from Zimbeva Auto Parts."><title>Product | Zimbeva Auto Parts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="announcement-bar"><p>Quality automotive parts. Reliable service. <span>Shop with confidence.</span></p></div>
+    <header class="site-header"><div class="container nav-container">
+        <a href="index.html" class="brand"><span class="brand-icon">Z</span><span class="brand-name">ZIMBEVA<small>AUTO PARTS</small></span></a>
+        <nav class="main-nav" id="mainNav"><a href="index.html">Home</a><a href="shop.html">Shop Parts</a><a href="index.html#categories">Categories</a><a href="admin-login.html" class="admin-login-link">Admin Login</a></nav>
+        <div class="nav-actions"><span class="currency-label">USD ($)</span><a href="cart.html" class="cart-link"><span class="cart-symbol">🛒</span><span>Cart</span><span class="cart-count" id="cartCount">0</span></a><button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button></div>
+    </div></header>
+    <main><section class="section products-section"><div class="container">
+        <p><a class="text-link" href="shop.html">← Back to shop</a></p>
+        <div id="productDetail" class="product-detail"><div class="loading-card" style="grid-column:1/-1">Loading product...</div></div>
+    </div></section></main>
+    <footer class="site-footer"><div class="container footer-bottom"><p>© <span id="currentYear"></span> Zimbeva Auto Parts.</p><p>Prices displayed in USD ($).</p></div></footer>
+    <script src="js/config.js"></script><script src="js/api.js"></script><script src="js/product.js"></script>
+</body></html>

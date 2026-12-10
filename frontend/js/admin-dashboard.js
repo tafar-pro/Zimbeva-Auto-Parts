@@ -125,9 +125,7 @@ async function loadCategories() {
 
     try {
 
-        const result = await API.getCategories();
-
-        categories = result.categories || [];
+        categories = await API.getCategories();
 
         const productCategory =
             document.getElementById("productCategory");
@@ -324,16 +322,8 @@ async function loadDashboardStatistics() {
 
     try {
 
-        const result = await API.getAdminProducts(
-            adminToken,
-            {
-                page: 1,
-                limit: 200
-            }
-        );
-
-        document.getElementById("totalProducts").textContent =
-            (result.products || []).length;
+        const result = await API.getAdminProductCount(adminToken);
+        document.getElementById("totalProducts").textContent = result.total;
 
     } catch (error) {
 

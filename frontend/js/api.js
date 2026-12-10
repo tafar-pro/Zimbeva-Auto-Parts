@@ -87,6 +87,29 @@ const API = {
         return [];
     },
 
+    async getProductsPage(params = {}) {
+        const query = new URLSearchParams(params);
+        return this.request(`/products/?${query.toString()}`);
+    },
+
+    async getAllProducts(params = {}) {
+        const limit = Number(params.limit || 100);
+        let page = 1;
+        const products = [];
+
+        while (true) {
+            const result = await this.getProductsPage({ ...params, page, limit });
+            const pageProducts = Array.isArray(result.products) ? result.products : [];
+            products.push(...pageProducts);
+            if (pageProducts.length < limit) return products;
+            page += 1;
+        }
+    },
+
+    async getAdminProductCount(token) {
+        return this.request("/products/manage/count", { method: "GET" }, token);
+    },
+
 
     // ==================================================
     // CUSTOMER STOREFRONT
